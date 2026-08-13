@@ -1,0 +1,136 @@
+{
+  "description": "LLM-specific settings and parameters for loop engineering operations",
+  "models": {
+    "default": "claude-opus-4-7",
+    "fallback": "claude-sonnet-4-6",
+    "fast": "claude-haiku-4-5"
+  },
+  "parameters": {
+    "claude-opus-4-7": {
+      "maxTokens": 4096,
+      "temperature": 0.7,
+      "topP": 0.9,
+      "topK": 40,
+      "contextWindow": 200000,
+      "thinking": {
+        "enabled": true,
+        "budgetTokens": 1024
+      },
+      "caching": {
+        "enabled": true,
+        "maxCacheSize": 1000000
+      }
+    },
+    "claude-sonnet-4-6": {
+      "maxTokens": 4096,
+      "temperature": 0.7,
+      "topP": 0.9,
+      "topK": 40,
+      "contextWindow": 200000,
+      "thinking": {
+        "enabled": false,
+        "budgetTokens": 0
+      },
+      "caching": {
+        "enabled": true,
+        "maxCacheSize": 1000000
+      }
+    },
+    "claude-haiku-4-5": {
+      "maxTokens": 4096,
+      "temperature": 0.7,
+      "topP": 0.9,
+      "topK": 40,
+      "contextWindow": 200000,
+      "thinking": {
+        "enabled": false,
+        "budgetTokens": 0
+      },
+      "caching": {
+        "enabled": true,
+        "maxCacheSize": 500000
+      }
+    }
+  },
+  "cost": {
+    "claude-opus-4-7": {
+      "input": 0.000015,
+      "output": 0.000075,
+      "cacheRead": 0.0000003,
+      "cacheWrite": 0.00000375
+    },
+    "claude-sonnet-4-6": {
+      "input": 0.000003,
+      "output": 0.000015,
+      "cacheRead": 0.0000003,
+      "cacheWrite": 0.0000003
+    },
+    "claude-haiku-4-5": {
+      "input": 0.00000025,
+      "output": 0.00000125,
+      "cacheRead": 0.00000003,
+      "cacheWrite": 0.000000125
+    }
+  },
+  "operationDefaults": {
+    "audit": {
+      "model": "claude-sonnet-4-6",
+      "maxTokens": 8192,
+      "temperature": 0.3,
+      "caching": true
+    },
+    "analysis": {
+      "model": "claude-opus-4-7",
+      "maxTokens": 4096,
+      "temperature": 0.5,
+      "caching": true
+    },
+    "generation": {
+      "model": "claude-opus-4-7",
+      "maxTokens": 4096,
+      "temperature": 0.7,
+      "caching": false
+    },
+    "classification": {
+      "model": "claude-haiku-4-5",
+      "maxTokens": 1024,
+      "temperature": 0.2,
+      "caching": true
+    },
+    "summarization": {
+      "model": "claude-sonnet-4-6",
+      "maxTokens": 2048,
+      "temperature": 0.3,
+      "caching": true
+    }
+  },
+  "retry": {
+    "maxAttempts": 3,
+    "backoffMultiplier": 2,
+    "initialDelay": 1000,
+    "maxDelay": 10000
+  },
+  "timeout": {
+    "default": 60000,
+    "analysis": 120000,
+    "generation": 120000,
+    "classification": 30000
+  },
+  "caching": {
+    "enabled": true,
+    "strategy": "read-write",
+    "maxSize": 10000000,
+    "ttl": 3600000,
+    "evictionPolicy": "lru"
+  },
+  "thinking": {
+    "enabled": true,
+    "budgetTokens": 1024,
+    "compact": true
+  },
+  "toolUse": {
+    "enabled": true,
+    "maxToolCalls": 10,
+    "toolTimeout": 30000
+  }
+}

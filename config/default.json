@@ -1,0 +1,160 @@
+{
+  "version": "1.0.0",
+  "environment": "development",
+  "loopEngineering": {
+    "defaultPattern": "daily-triage",
+    "defaultAutonomyLevel": "L1",
+    "readinessScoreThreshold": 75,
+    "costMonitoringEnabled": true,
+    "stateSyncEnabled": true,
+    "worktreeIsolationEnabled": true
+  },
+  "features": {
+    "costOptimization": true,
+    "stateSync": true,
+    "worktreeIsolation": true,
+    "humanHandoff": true,
+    "patternSelection": true,
+    "readinessScoring": true,
+    "driftDetection": true
+  },
+  "limits": {
+    "maxConcurrentWorktrees": 5,
+    "maxOperationCost": 0.50,
+    "maxDailyCost": 10.00,
+    "maxMonthlyCost": 200.00,
+    "maxContextTokens": 100000,
+    "maxOutputTokens": 10000,
+    "maxRetryAttempts": 3,
+    "operationTimeout": 300000
+  },
+  "alerts": {
+    "cost": {
+      "warningThreshold": 0.75,
+      "criticalThreshold": 0.90,
+      "emergencyThreshold": 1.00
+    },
+    "drift": {
+      "enabled": true,
+      "severity": ["critical", "high"],
+      "notificationMethod": "immediate"
+    },
+    "operations": {
+      "failureThreshold": 3,
+      "notificationMethod": "daily"
+    }
+  },
+  "patterns": {
+    "daily-triage": {
+      "enabled": true,
+      "frequency": "daily",
+      "autonomyLevel": "L1",
+      "estimatedCost": {
+        "setup": "low",
+        "recurring": "$8-12/month"
+      },
+      "triggers": ["cron:0 9 * * 1-5"],
+      "verifiers": ["human-review"],
+      "scope": ["issues", "prs"]
+    },
+    "pr-babysitter": {
+      "enabled": false,
+      "frequency": "continuous",
+      "checkInterval": "15m",
+      "autonomyLevel": "L1",
+      "estimatedCost": {
+        "setup": "medium",
+        "recurring": "$30-80/month"
+      },
+      "triggers": ["pr:opened", "pr:updated", "pr:commented"],
+      "verifiers": ["ci-checks", "reviewer-feedback"],
+      "scope": ["prs", "ci-results"]
+    },
+    "ci-sweeper": {
+      "enabled": false,
+      "frequency": "hourly",
+      "autonomyLevel": "L1",
+      "estimatedCost": {
+        "setup": "high",
+        "recurring": "$20-60/month"
+      },
+      "triggers": ["cron:0 * * * *"],
+      "verifiers": ["ci-health-check"],
+      "scope": ["ci-pipelines", "artifacts", "test-results"]
+    }
+  },
+  "stateSync": {
+    "enabled": true,
+    "frequency": "daily",
+    "source": "STATE.md",
+    "target": "LOOP.md",
+    "strategy": {
+      "conflictResolution": "state-wins",
+      "mergeStrategy": "merge",
+      "driftDetection": "strict"
+    },
+    "backup": {
+      "enabled": true,
+      "retention": "30d"
+    }
+  },
+  "worktree": {
+    "enabled": true,
+    "basePath": "../worktrees",
+    "namingConvention": "loop-{pattern}-{operation}-{timestamp}",
+    "cleanup": {
+      "enabled": true,
+      "maxAge": "7d",
+      "autoCleanup": true
+    },
+    "verification": {
+      "preExecution": true,
+      "postExecution": true,
+      "cleanup": true
+    }
+  },
+  "costTracking": {
+    "enabled": true,
+    "currency": "USD",
+    "tokenRates": {
+      "input": 0.000003,
+      "output": 0.000015
+    },
+    "monitoring": {
+      "realTime": true,
+      "alerts": true,
+      "reporting": "daily"
+    }
+  },
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "outputs": ["console", "file"],
+    "file": {
+      "path": "./logs",
+      "rotation": "daily",
+      "retention": "30d"
+    }
+  },
+  "integrations": {
+    "github": {
+      "enabled": false,
+      "token": "",
+      "repository": ""
+    },
+    "gitlab": {
+      "enabled": false,
+      "token": "",
+      "repository": ""
+    },
+    "slack": {
+      "enabled": false,
+      "webhook": ""
+    },
+    "email": {
+      "enabled": false,
+      "smtp": {},
+      "recipients": []
+    }
+  }
+}

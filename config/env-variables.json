@@ -1,0 +1,222 @@
+{
+  "description": "Environment variable mappings for loop engineering optimizer",
+  "variables": {
+    "LOOP_ENV": {
+      "description": "Environment mode (development, staging, production)",
+      "type": "string",
+      "default": "development",
+      "required": false
+    },
+    "LOOP_PATTERN": {
+      "description": "Default loop pattern to use",
+      "type": "string",
+      "default": "daily-triage",
+      "required": false,
+      "options": ["daily-triage", "pr-babysitter", "ci-sweeper"]
+    },
+    "LOOP_AUTONOMY_LEVEL": {
+      "description": "Default autonomy level (L1 or L2)",
+      "type": "string",
+      "default": "L1",
+      "required": false,
+      "options": ["L1", "L2"]
+    },
+    "LOOP_MAX_COST": {
+      "description": "Maximum daily cost in USD",
+      "type": "number",
+      "default": 10.00,
+      "required": false
+    },
+    "LOOP_MAX_MONTHLY_COST": {
+      "description": "Maximum monthly cost in USD",
+      "type": "number",
+      "default": 200.00,
+      "required": false
+    },
+    "LOOP_STATE_SYNC_ENABLED": {
+      "description": "Enable state synchronization",
+      "type": "boolean",
+      "default": "true",
+      "required": false
+    },
+    "LOOP_WORKTREE_ENABLED": {
+      "description": "Enable worktree isolation",
+      "type": "boolean",
+      "default": "true",
+      "required": false
+    },
+    "LOOP_MAX_CONCURRENT_WORKTREES": {
+      "description": "Maximum concurrent worktrees",
+      "type": "number",
+      "default": 5,
+      "required": false
+    },
+    "LOOP_LOG_LEVEL": {
+      "description": "Logging level",
+      "type": "string",
+      "default": "info",
+      "required": false,
+      "options": ["error", "warn", "info", "debug"]
+    },
+    "LOOP_DATABASE_TYPE": {
+      "description": "Database type for operations tracking",
+      "type": "string",
+      "default": "sqlite",
+      "required": false,
+      "options": ["sqlite", "postgresql", "mysql"]
+    },
+    "LOOP_DATABASE_CONNECTION": {
+      "description": "Database connection string",
+      "type": "string",
+      "default": "",
+      "required": false
+    },
+    "LOOP_GITHUB_TOKEN": {
+      "description": "GitHub personal access token",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    },
+    "LOOP_GITLAB_TOKEN": {
+      "description": "GitLab personal access token",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    },
+    "LOOP_SLACK_WEBHOOK": {
+      "description": "Slack webhook URL for notifications",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    },
+    "LOOP_EMAIL_SMTP_HOST": {
+      "description": "SMTP host for email notifications",
+      "type": "string",
+      "default": "",
+      "required": false
+    },
+    "LOOP_EMAIL_SMTP_PORT": {
+      "description": "SMTP port for email notifications",
+      "type": "number",
+      "default": 587,
+      "required": false
+    },
+    "LOOP_EMAIL_SMTP_USER": {
+      "description": "SMTP username for email notifications",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    },
+    "LOOP_EMAIL_SMTP_PASS": {
+      "description": "SMTP password for email notifications",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    },
+    "LOOP_EMAIL_FROM": {
+      "description": "From email address for notifications",
+      "type": "string",
+      "default": "",
+      "required": false
+    },
+    "LOOP_EMAIL_TO": {
+      "description": "Comma-separated list of recipient email addresses",
+      "type": "string",
+      "default": "",
+      "required": false
+    },
+    "LOOP_API_KEY": {
+      "description": "API key for external services",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    },
+    "LOOP_READINESS_THRESHOLD": {
+      "description": "Minimum readiness score threshold",
+      "type": "number",
+      "default": 75,
+      "required": false
+    },
+    "LOOP_OPERATION_TIMEOUT": {
+      "description": "Operation timeout in milliseconds",
+      "type": "number",
+      "default": 300000,
+      "required": false
+    },
+    "LOOP_MAX_RETRY_ATTEMPTS": {
+      "description": "Maximum retry attempts for failed operations",
+      "type": "number",
+      "default": 3,
+      "required": false
+    },
+    "LOOP_CACHE_TTL": {
+      "description": "Cache time-to-live in milliseconds",
+      "type": "number",
+      "default": 3600000,
+      "required": false
+    },
+    "LOOP_BACKUP_RETENTION": {
+      "description": "Backup retention period in days",
+      "type": "number",
+      "default": 30,
+      "required": false
+    },
+    "LOOP_WORKTREE_MAX_AGE": {
+      "description": "Maximum worktree age in days before cleanup",
+      "type": "number",
+      "default": 7,
+      "required": false
+    }
+  },
+  "groups": {
+    "core": [
+      "LOOP_ENV",
+      "LOOP_PATTERN",
+      "LOOP_AUTONOMY_LEVEL"
+    ],
+    "cost": [
+      "LOOP_MAX_COST",
+      "LOOP_MAX_MONTHLY_COST"
+    ],
+    "features": [
+      "LOOP_STATE_SYNC_ENABLED",
+      "LOOP_WORKTREE_ENABLED"
+    ],
+    "limits": [
+      "LOOP_MAX_CONCURRENT_WORKTREES",
+      "LOOP_OPERATION_TIMEOUT",
+      "LOOP_MAX_RETRY_ATTEMPTS"
+    ],
+    "database": [
+      "LOOP_DATABASE_TYPE",
+      "LOOP_DATABASE_CONNECTION"
+    ],
+    "logging": [
+      "LOOP_LOG_LEVEL"
+    ],
+    "integrations": [
+      "LOOP_GITHUB_TOKEN",
+      "LOOP_GITLAB_TOKEN",
+      "LOOP_SLACK_WEBHOOK"
+    ],
+    "email": [
+      "LOOP_EMAIL_SMTP_HOST",
+      "LOOP_EMAIL_SMTP_PORT",
+      "LOOP_EMAIL_SMTP_USER",
+      "LOOP_EMAIL_SMTP_PASS",
+      "LOOP_EMAIL_FROM",
+      "LOOP_EMAIL_TO"
+    ],
+    "caching": [
+      "LOOP_CACHE_TTL",
+      "LOOP_BACKUP_RETENTION",
+      "LOOP_WORKTREE_MAX_AGE"
+    ]
+  }
+}
